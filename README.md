@@ -2,6 +2,7 @@
 
   <!-- 1. OPTICAL-GLASS HERO BANNER -->
   <img src="./banner.png" alt="Chaitanya Goel — On-Device AI, Computer Vision & Full-Stack Mobile" width="100%" />
+  <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=38BDF8&width=435&lines=Hi%2C+I'm+Chaitanya+Goel+%7C+B.Tech+CSE+'28+%40+MUJ+and+Building+On-Device+AI%2C+Computer+Vision+%26+Flutter+Apps" alt="Typing SVG" /></a>
 
   <br /><br />
 
@@ -13,13 +14,13 @@
   <!-- 3. CLICKABLE CONTACT & CREDENTIAL BADGES -->
   <p>
     <a href="https://linkedin.com">
-      <img src="https://shields.io" alt="LinkedIn" />
+      <img src="img.shields.io/badge/LinkedIn-Chaitanya_Goel-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
     </a>
     <a href="mailto:chaitanyagoel98@gmail.com">
-      <img src="https://shields.io" alt="Email" />
+      <img src="img.shields.io/badge/Email-chaitanyagoel98%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
     </a>
     <a href="https://github.com">
-      <img src="https://shields.io" alt="Focus" />
+      <img src="img.shields.io/badge/Focus-SWE_%26_AI%2FML_Internships-0D1117?style=for-the-badge&labelColor=161B22&color=38BDF8" alt="Focus" />
     </a>
   </p>
 
@@ -72,15 +73,16 @@ I'm a 3rd-year **Computer Science Engineering** undergraduate at **Manipal Unive
 <div align="center">
 
   <p>
-    <img src="https://skillicons.dev" alt="Tech Stack Icons" />
+    <img src="skillicons.dev/icons?i=py,dart,cpp,tensorflow,pytorch,fastapi,flutter,firebase,git,github,githubactions,linux&perline=6" alt="Tech Stack Icons" />
   </p>
 
   <p>
-    <img src="https://shields.io" alt="TFLite" />
-    <img src="https://shields.io" alt="MediaPipe" />
-    <img src="https://shields.io" alt="Computer Vision" />
-    <img src="https://shields.io" alt="Android NV21" />
-    <img src="https://shields.io" alt="NPTEL DSA" />
+    <img src="img.shields.io/badge/TensorFlow_Lite-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TFLite" />
+    <img src="img.shields.io/badge/MediaPipe-0097A7?style=flat-square&logo=google&logoColor=white" alt="MediaPipe" />
+    <img src="img.shields.io/badge/Computer_Vision_%26_U--Net-161B22?style=flat-square&color=38BDF8" alt="Computer Vision" />
+    <img src="img.shields.io/badge/Android_NV21_Camera_Pipeline-3DDC84?style=flat-square&logo=android&logoColor=black" alt="Android NV21" />
+    <img src="img.shields.io/badge/NPTEL_Elite-Data_Structures_%26_Algorithms-161B22?style=flat-square&color=38BDF8" alt="NPTEL DSA" />
+    <img src="img.shields.io/badge/NPTEL_Design_And_Analysis_Of_Algorithms-161B22?style=flat-square&color=38BDF8" alt="NPTEL DAA" />
   </p>
 
 </div>
@@ -111,4 +113,4 @@ I'm a 3rd-year **Computer Science Engineering** undergraduate at **Manipal Unive
 </div>
 
 <!-- ANIMATED CYAN WAVE FOOTER -->
-<img width="100%" src="https://vercel.app" alt="Footer Wave" />
+<img width="100%" src="capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:161B22,100:38BDF8&height=110&section=footer" alt="Footer Wave" />
