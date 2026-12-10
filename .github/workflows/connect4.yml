@@ -1,133 +1,200 @@
-<div align="center">
+name: Connect 4
 
-  <!-- 1. OPTICAL-GLASS HERO BANNER -->
-  <img src="./banner.png" alt="Chaitanya Goel — On-Device AI, Computer Vision & Full-Stack Mobile" width="100%" />
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
 
-  <br /><br />
+jobs:
+  update-board:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  <!-- 2. LIVE ANIMATED TYPING INTRO (Full width=780 so nothing gets cut off!) -->
-  <a href="https://github.com">
-    <img src="https://demolab.com" alt="Typing SVG" />
-  </a>
+      - name: Update Connect-4 Board & Handle Move
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_TITLE: ${{ github.event.issue.title || '' }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || '' }}
+          ISSUE_USER: ${{ github.event.issue.user.login || 'Cpp-ete' }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, re, urllib.request
 
-  <br /><br />
+          repo = os.environ["REPO"]
+          event = os.environ["EVENT_NAME"]
+          title = os.environ["ISSUE_TITLE"].strip()
+          issue_num = os.environ["ISSUE_NUMBER"].strip()
+          user = os.environ["ISSUE_USER"].strip()
+          token = os.environ["GH_TOKEN"]
 
-  <!-- 3. CLICKABLE CONTACT & CREDENTIAL BADGES -->
-  <p>
-    <a href="https://linkedin.com">
-      <img src="/img.shields.io/badge/LinkedIn-Chaitanya_Goel-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-    </a>
-    <a href="mailto:chaitanyagoel98@gmail.com">
-      <img src="/img.shields.io/badge/Email-chaitanyagoel98%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-    </a>
-    <a href="https://github.com">
-      <img src="/img.shields.io/badge/Focus-SWE_%26_AI%2FML_Internships-0D1117?style=for-the-badge&labelColor=161B22&color=38BDF8" alt="Focus" />
-    </a>
-  </p>
+          state_path = ".github/connect4_state.json"
+          os.makedirs(".github", exist_ok=True)
 
-</div>
+          def fresh_state():
+              return {
+                  "board": [[0]*7 for _ in range(6)],
+                  "turn": 1,
+                  "moves": 0,
+                  "last_move": "New game started! Red goes first.",
+                  "winner": 0
+              }
 
----
+          if os.path.exists(state_path):
+              try:
+                  with open(state_path, "r", encoding="utf-8") as f:
+                      state = json.load(f)
+              except Exception:
+                  state = fresh_state()
+          else:
+              state = fresh_state()
 
-### ⚡ Engineering Profile
+          def check_winner(b):
+              for r in range(6):
+                  for c in range(7):
+                      p = b[r][c]
+                      if p == 0:
+                          continue
+                      if c + 3 < 7 and all(b[r][c+i] == p for i in range(4)):
+                          return p
+                      if r + 3 < 6 and all(b[r+i][c] == p for i in range(4)):
+                          return p
+                      if r + 3 < 6 and c + 3 < 7 and all(b[r+i][c+i] == p for i in range(4)):
+                          return p
+                      if r - 3 >= 0 and c + 3 < 7 and all(b[r-i][c+i] == p for i in range(4)):
+                          return p
+              return 0
 
-I'm a 3rd-year **Computer Science Engineering** undergraduate at **Manipal University Jaipur (`8.17 CGPA`)** focused on taking deep learning models out of notebooks and shipping them into **reliable, real-time mobile and web products**.
+          comment_msg = None
+          should_close = False
 
-- 🔭 **Flagship Build — [AccuVision](https://github.com):** End-to-end smartphone ophthalmic screening prototype estimating refractive error (*sphere, cylinder, axis*) via eccentric photorefraction, U-Net segmentation, FastAPI, Firebase, and on-device TensorFlow Lite.
-- 🧠 **Assistive Vision — [isl-translator](https://github.com):** Real-time Indian Sign Language-to-English assistive tool powered by MediaPipe skeletal landmarks, PyTorch classification, FastAPI, and automated GitHub Actions CI/CD.
-- 🛠️ **In the Lab — `personal-ai-os`:** Modular Python-based personal AI workflow & automation engine *(Private repo — v1 coming soon)*.
-- 🧩 **What Drives Me:** Cross-layer systems debugging—from eliminating `argmin/argmax` optical geometry flips and TFLite mixed-precision Flex-op export crashes to stabilizing raw Android `NV21` camera streams on Xiaomi/MIUI hardware.
+          if event == "workflow_dispatch":
+              if not os.path.exists(state_path):
+                  state = fresh_state()
+          elif event == "issues":
+              m_reset = re.match(r"^connect4:\s*reset", title, re.IGNORECASE)
+              m_drop = re.match(r"^connect4:\s*drop\s*([1-7])", title, re.IGNORECASE)
 
----
+              if m_reset:
+                  state = fresh_state()
+                  state["last_move"] = f"Board reset by @{user}! Red's turn."
+                  comment_msg = f"🔄 Thanks @{user}! The Connect-4 board has been reset. Head back to [the profile](https://github.com/{repo.split('/')[0]}) to make the first move!"
+                  should_close = True
+              elif m_drop:
+                  should_close = True
+                  col = int(m_drop.group(1)) - 1
+                  if state["winner"] != 0 or state["moves"] >= 42:
+                      state = fresh_state()
 
-### 🚀 Featured Systems Architecture
+                  placed_row = -1
+                  for r in range(5, -1, -1):
+                      if state["board"][r][col] == 0:
+                          placed_row = r
+                          break
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>👁️ <a href="https://github.com">AccuVision</a></h3>
-      <p><b>Smartphone AI Ophthalmic Screening App</b><br/>
-      <code>Flutter</code> • <code>FastAPI</code> • <code>TFLite</code> • <code>U-Net</code> • <code>Firebase</code> • <code>NV21</code></p>
-      <ul>
-        <li><b>On-Device ML:</b> Exported U-Net pupil segmentation &amp; refraction CNNs to standard TFLite (removed mixed-precision Flex ops).</li>
-        <li><b>Optics &amp; Math Fixes:</b> Resolved ~90° astigmatic axis flips (<code>argmin</code>/<code>argmax</code>) and a 200× optical sphere under-scaling bug.</li>
-        <li><b>Android Camera Pipeline:</b> Built an <code>NV21</code> stream + adaptive resolution watchdog preventing MIUI/Xiaomi crashes.</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🤟 <a href="https://github.com">isl-translator</a></h3>
-      <p><b>Assistive Indian Sign Language Translator</b><br/>
-      <code>Python</code> • <code>MediaPipe</code> • <code>PyTorch</code> • <code>FastAPI</code> • <code>CI/CD</code></p>
-      <ul>
-        <li><b>Landmark Pipeline:</b> Extracts real-time webcam skeletal keypoints via MediaPipe for low-latency sign classification.</li>
-        <li><b>REST Inference API:</b> Modular FastAPI backend with structured prediction endpoints and local translation logging.</li>
-        <li><b>Automated Testing:</b> Configured GitHub Actions CI/CD workflows validating commits across main branches and tags.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+                  if placed_row == -1:
+                      comment_msg = f"⚠️ Column {col+1} is already full, @{user}! Please pick another column on [the profile](https://github.com/{repo.split('/')[0]})."
+                  else:
+                      player = state["turn"]
+                      icon = "🔴 Red" if player == 1 else "🟡 Yellow"
+                      state["board"][placed_row][col] = player
+                      state["moves"] += 1
+                      w = check_winner(state["board"])
+                      state["winner"] = w
+                      if w != 0:
+                          state["last_move"] = f"🏆 {icon} (@{user}) dropped in Col {col+1} and WON THE GAME!"
+                          comment_msg = f"🎉 Awesome move @{user}! You connected 4 and won with {icon}! Check out the updated board on [the profile](https://github.com/{repo.split('/')[0]})."
+                      elif state["moves"] >= 42:
+                          state["last_move"] = f"🤝 Draw game after @{user} dropped in Col {col+1}!"
+                          comment_msg = f"🤝 It's a full-board draw, @{user}! Click Reset on the profile to start a new match."
+                      else:
+                          next_icon = "🟡 Yellow" if player == 1 else "🔴 Red"
+                          state["turn"] = 2 if player == 1 else 1
+                          state["last_move"] = f"Last move: @{user} played {icon} in Column {col+1} • Next turn: {next_icon}"
+                          comment_msg = f"✅ Nice move @{user}! Dropped {icon} into **Column {col+1}**. View the live board on [https://github.com/{repo.split('/')[0]}](https://github.com/{repo.split('/')[0]})!"
 
----
+          with open(state_path, "w", encoding="utf-8") as f:
+              json.dump(state, f, indent=2)
 
-### 🛠️ Technical Arsenal
+          # Build Markdown table for README.md
+          syms = {0: "⚪", 1: "🔴", 2: "🟡"}
+          base_issue_url = f"https://github.com/{repo}/issues/new"
 
-<div align="center">
+          col_links = []
+          for c in range(1, 8):
+              url = f"{base_issue_url}?title=connect4%3A+drop+{c}&body=Just+click+%27Submit+new+issue%27+below+to+drop+your+disc+into+Column+{c}%21"
+              col_links.append(f"[**⬇️ {c}**]({url})")
 
-  <p>
-    <img src="/skillicons.dev/icons?i=py,dart,cpp,tensorflow,pytorch,fastapi,flutter,firebase,git,github,githubactions,linux&perline=6" alt="Tech Stack Icons" />
-  </p>
+          lines = []
+          lines.append(f"**{state['last_move']}**\n")
+          lines.append("| " + " | ".join(col_links) + " |")
+          lines.append("|:---:|:---:|:---:|:---:|:---:|:---:|:---:|")
+          for r in range(6):
+              row_cells = [syms[state["board"][r][c]] for c in range(7)]
+              lines.append("| " + " | ".join(row_cells) + " |")
 
-  <p>
-    <img src="/img.shields.io/badge/TensorFlow_Lite-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TFLite" />
-    <img src="/img.shields.io/badge/MediaPipe-0097A7?style=flat-square&logo=google&logoColor=white" alt="MediaPipe" />
-    <img src="/img.shields.io/badge/Computer_Vision_%26_U--Net-161B22?style=flat-square&color=38BDF8" alt="Computer Vision" />
-    <img src="/img.shields.io/badge/Android_NV21_Camera_Pipeline-3DDC84?style=flat-square&logo=android&logoColor=black" alt="Android NV21" />
-    <img src="/img.shields.io/badge/NPTEL_Elite-Data_Structures_%26_Algorithms-161B22?style=flat-square&color=38BDF8" alt="NPTEL DSA" />
-    <img src="/img.shields.io/badge/NPTEL-Design_And_Analysis_Of_Algorithms-161B22?style=flat-square&color=38BDF8" alt="NPTEL DAA" />
-  </p>
+          reset_url = f"{base_issue_url}?title=connect4%3A+reset&body=Click+%27Submit+new+issue%27+to+reset+the+Connect-4+board%21"
+          lines.append(f"\n🔄 [Reset Board / Start New Match]({reset_url}) • *Powered by custom Python GitHub Actions*")
 
-</div>
+          board_md = "\n".join(lines)
 
----
+          with open("README.md", "r", encoding="utf-8") as f:
+              readme = f.read()
 
-### 🐍 Contribution Snake & Quick Links
+          pattern = r"(<!-- CONNECT4-BOARD:START -->)(.*?)(<!-- CONNECT4-BOARD:END -->)"
+          replacement = f"\\1\n\n{board_md}\n\n\\3"
+          if re.search(pattern, readme, flags=re.DOTALL):
+              new_readme = re.sub(pattern, replacement, readme, flags=re.DOTALL)
+          else:
+              new_readme = readme + f"\n\n<!-- CONNECT4-BOARD:START -->\n\n{board_md}\n\n<!-- CONNECT4-BOARD:END -->\n"
 
-<div align="center">
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(new_readme)
 
-  <!-- ANIMATED CONTRIBUTION SNAKE (Both dark & light srcset now point to your real output branch!) -->
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="/raw.githubusercontent.com/Cpp-ete/Cpp-ete/refs/heads/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://githubusercontent.com" />
-    <img alt="github contribution grid snake animation" src="/raw.githubusercontent.com/Cpp-ete/Cpp-ete/refs/heads/output/github-contribution-grid-snake-dark.svg" />
-  </picture>
+          # Comment and close issue if triggered by a valid connect4 issue
+          if should_close and issue_num:
+              headers = {
+                  "Authorization": f"Bearer {token}",
+                  "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
+                  "User-Agent": "Cpp-ete-Connect4-Bot"
+              }
+              if comment_msg:
+                  req_comment = urllib.request.Request(
+                      f"https://api.github.com/repos/{repo}/issues/{issue_num}/comments",
+                      data=json.dumps({"body": comment_msg}).encode("utf-8"),
+                      headers=headers,
+                      method="POST"
+                  )
+                  try:
+                      urllib.request.urlopen(req_comment)
+                  except Exception as e:
+                      print("Comment warning:", e)
 
-  <br /><br />
+              req_close = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}/issues/{issue_num}",
+                  data=json.dumps({"state": "closed"}).encode("utf-8"),
+                  headers=headers,
+                  method="PATCH"
+              )
+              try:
+                  urllib.request.urlopen(req_close)
+              except Exception as e:
+                  print("Close warning:", e)
+          EOF
 
-  <a href="https://github.com">
-    <img src="/img.shields.io/badge/Star_AccuVision-Support_On--Device_AI-0F172A?style=for-the-badge&logo=github&logoColor=38BDF8" alt="Star AccuVision" />
-  </a>
-  &nbsp;
-  <a href="https://github.com">
-    <img src="/img.shields.io/badge/Star_isl--translator-Support_Assistive_Tech-0F172A?style=for-the-badge&logo=github&logoColor=38BDF8" alt="Star isl-translator" />
-  </a>
-
-</div>
-
----
-
-### 🎮 Play Connect-4 Live on My Profile!
-
-<div align="center">
-
-Click any column number below to open a pre-filled move issue—GitHub Actions drops your disc onto the board automatically!
-
-<!-- CONNECT4-BOARD:START -->
-*(Run the `Connect 4` workflow once in the Actions tab to initialize the live board!)*
-<!-- CONNECT4-BOARD:END -->
-
-</div>
-
-<!-- ANIMATED CYAN WAVE FOOTER -->
-<img width="100%" src="/capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:161B22,100:38BDF8&height=110&section=footer" alt="Footer Wave" />
-
-
+      - name: Commit & Push Updated Board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md .github/connect4_state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "🎮 Update Connect-4 game board"
+            git push
+          fi
