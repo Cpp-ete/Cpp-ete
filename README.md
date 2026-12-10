@@ -1,16 +1,21 @@
-## Hi there 👋
 
-<!--
-**Cpp-ete/Cpp-ete** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Hi, I'm Chaitanya Goel 👋
 
-Here are some ideas to get you started:
+I'm a Computer Science Engineering student at Manipal University Jaipur passionate about On-Device AI, Computer Vision, and Full-Stack Mobile Engineering. I enjoy building end-to-end systems—from training deep learning models in Python to deploying them onto mobile hardware with Flutter and TensorFlow Lite.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+🚀 Featured Work
+
+• AccuVision — Smartphone-based AI eye power screening app using eccentric photorefraction imaging, U-Net segmentation, FastAPI, Flutter, and on-device TFLite inference.
+• SmartLens — Python-based computer vision utility and experimentation toolkit.
+
+🛠️ Tech Stack
+
+• Languages: Python, Dart, C++
+• AI / ML: TensorFlow, Keras, TensorFlow Lite, Computer Vision, CNNs, Image Segmentation
+• Mobile & Backend: Flutter, FastAPI, REST APIs, Firebase (Auth, Firestore), Android Camera Pipeline
+• Tools: Git, GitHub, Google Colab, Matplotlib
+
+📫 Connect With Me
+
+• Email: chaitanyagoel98@gmail.com
+• Location: Delhi / Jaipur, India
