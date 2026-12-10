@@ -95,7 +95,7 @@ I'm a 3rd-year **Computer Science Engineering** undergraduate at **Manipal Unive
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://githubusercontent.com" />
     <source media="(prefers-color-scheme: light)" srcset="https://githubusercontent.com" />
-    <img alt="github contribution grid snake animation" src="https://githubusercontent.com" />
+    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/Cpp-ete/Cpp-ete/refs/heads/output/github-contribution-grid-snake-dark.svg" />
   </picture>
 
   <br /><br />
