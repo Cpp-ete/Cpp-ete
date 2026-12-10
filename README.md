@@ -1,16 +1,16 @@
 <div align="center">
 
-  <!-- 1. MATCHING OPTICAL-GLASS HERO BANNER -->
+  <!-- 1. OPTICAL-GLASS HERO BANNER -->
   <img src="./banner.png" alt="Chaitanya Goel — On-Device AI, Computer Vision & Full-Stack Mobile" width="100%" />
 
-  <br />
+  <br /><br />
 
-  <!-- 2. ANIMATED TYPING SVG STARTER INTRO (Matched to your banner's #38BDF8 cyan) -->
+  <!-- 2. LIVE ANIMATED TYPING INTRO (Full URL with parameters) -->
   <a href="https://github.com">
-    <img src="https://demolab.com" alt="Animated Typing Intro" />
+    <img src="https://demolab.com" alt="Typing SVG" />
   </a>
 
-  <!-- 3. CLICKABLE CONTACT & CREDENTIAL BADGES -->
+  <!-- 3. WORKING CLICKABLE BADGES -->
   <p>
     <a href="https://linkedin.com">
       <img src="https://shields.io" alt="LinkedIn" />
@@ -18,52 +18,98 @@
     <a href="mailto:chaitanyagoel98@gmail.com">
       <img src="https://shields.io" alt="Email" />
     </a>
-    <img src="https://shields.io" alt="Focus" />
+    <a href="https://github.com">
+      <img src="https://shields.io" alt="Location" />
+    </a>
   </p>
 
 </div>
 
 ---
 
-### ⚡ About Me
+### ⚡ Engineering Profile
 
-I'm a 3rd-year Computer Science Engineering student at **Manipal University Jaipur (8.17 CGPA)** focused on taking deep learning models out of notebooks and deploying them into **real-time mobile and web products**.
+I'm a 3rd-year **Computer Science Engineering** undergraduate at **Manipal University Jaipur (`8.17 CGPA`)** focused on taking deep learning models out of notebooks and shipping them into **reliable, real-time mobile and web products**.
 
-- 🔭 **Flagship Build:** [**AccuVision**](https://github.com) — End-to-end smartphone ophthalmic screening app using rear-camera eccentric photorefraction, U-Net pupil segmentation, FastAPI, Firebase, and on-device TensorFlow Lite.
-- 🧠 **Assistive Vision:** [**isl-translator**](https://github.com) — Indian Sign Language-to-English assistive tool using MediaPipe landmark tracking, PyTorch/Python classification, FastAPI, and GitHub Actions CI/CD.
-- 🛠️ **Currently Building:** `personal-ai-os` — A modular Python personal AI workflow & automation system.
-- 💡 **What I Enjoy:** Cross-layer debugging—from resolving TFLite mixed-precision Flex-op export issues to stabilizing raw Android `NV21` camera streams.
-
----
-
-### 🚀 Featured Engineering Builds
-
-| Project | Architecture & Stack | Key Engineering Highlights |
-| :--- | :--- | :--- |
-| **[AccuVision](https://github.com)**<br/>*Smartphone AI Eye Screening* | `Flutter` `FastAPI` `TFLite` `U-Net` `Firebase` `Android NV21` | • Deployed on-device pupil segmentation & refraction CNNs via TFLite without unsupported Flex ops.<br/>• Fixed ~90° astigmatic axis errors (`argmin`/`argmax`) and 200× optical sphere scaling bugs.<br/>• Built an Android `NV21` adaptive camera watchdog preventing Xiaomi/MIUI stream crashes. |
-| **[isl-translator](https://github.com)**<br/>*Assistive ISL-to-English Aid* | `Python` `MediaPipe` `PyTorch` `FastAPI` `GitHub Actions` | • Real-time webcam skeletal landmark extraction mapped to a taught vocabulary classifier.<br/>• Modular REST inference backend in FastAPI with structured translation logging.<br/>• Automated CI/CD testing pipelines across branches and tags via GitHub Actions. |
+- 🔭 **Flagship Build — [AccuVision](https://github.com):** End-to-end smartphone ophthalmic screening prototype estimating refractive error (*sphere, cylinder, axis*) via eccentric photorefraction, U-Net segmentation, FastAPI, Firebase, and on-device TensorFlow Lite.
+- 🧠 **Assistive Vision — [isl-translator](https://github.com):** Real-time Indian Sign Language-to-English assistive tool powered by MediaPipe skeletal landmarks, PyTorch classification, FastAPI, and automated GitHub Actions CI/CD.
+- 🛠️ **In the Lab — `personal-ai-os`:** Modular Python-based personal AI workflow & automation engine *(Private repo — v1 coming soon)*.
+- 🧩 **What Drives Me:** Cross-layer systems debugging—from eliminating `argmin/argmax` optical geometry flips and TFLite mixed-precision Flex-op export crashes to stabilizing raw Android `NV21` camera streams on Xiaomi/MIUI hardware.
 
 ---
 
-### 🛠️ Technical Stack
+### 🚀 Featured Systems Architecture
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>👁️ <a href="https://github.com">AccuVision</a></h3>
+      <p><b>Smartphone AI Ophthalmic Screening App</b><br/>
+      <code>Flutter</code> • <code>FastAPI</code> • <code>TFLite</code> • <code>U-Net</code> • <code>Firebase</code> • <code>NV21</code></p>
+      <ul>
+        <li><b>On-Device ML:</b> Exported U-Net pupil segmentation &amp; refraction CNNs to standard TFLite (removed mixed-precision Flex ops).</li>
+        <li><b>Optics &amp; Math Fixes:</b> Resolved ~90° astigmatic axis flips (<code>argmin</code>/<code>argmax</code>) and a 200× optical sphere under-scaling bug.</li>
+        <li><b>Android Camera Pipeline:</b> Built an <code>NV21</code> stream + adaptive resolution watchdog preventing MIUI/Xiaomi crashes.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🤟 <a href="https://github.com">isl-translator</a></h3>
+      <p><b>Assistive Indian Sign Language Translator</b><br/>
+      <code>Python</code> • <code>MediaPipe</code> • <code>PyTorch</code> • <code>FastAPI</code> • <code>CI/CD</code></p>
+      <ul>
+        <li><b>Landmark Pipeline:</b> Extracts real-time webcam skeletal keypoints via MediaPipe for low-latency sign classification.</li>
+        <li><b>REST Inference API:</b> Modular FastAPI backend with structured prediction endpoints and local translation logging.</li>
+        <li><b>Automated Testing:</b> Configured GitHub Actions CI/CD workflows validating commits across main branches and tags.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+### 🛠️ Technical Arsenal
 
 <div align="center">
 
-  <!-- Modern Visual Skill Icons -->
   <p>
     <img src="https://skillicons.dev" alt="Tech Stack Icons" />
   </p>
 
-  <!-- Specialized Domain Pills (Not in standard icon packs) -->
   <p>
     <img src="https://shields.io" alt="TFLite" />
     <img src="https://shields.io" alt="MediaPipe" />
     <img src="https://shields.io" alt="Computer Vision" />
-    <img src="https://shields.io" alt="Android Camera Pipeline" />
+    <img src="https://shields.io" alt="Android NV21" />
     <img src="https://shields.io" alt="NPTEL DSA" />
   </p>
 
 </div>
 
-<!-- 4. ANIMATED CYAN WAVE FOOTER -->
+---
+
+### 🎮 Take a Break — Contribution Snake & Interactive Dev Puzzle
+
+<div align="center">
+
+  <!-- ANIMATED CONTRIBUTION SNAKE (Activated by the 1-minute GitHub Action below) -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://githubusercontent.com" />
+    <source media="(prefers-color-scheme: light)" srcset="https://githubusercontent.com" />
+    <img alt="github contribution grid snake animation" src="https://githubusercontent.com" />
+  </picture>
+
+  <br /><br />
+
+  <!-- INTERACTIVE DEV ACTIVITY: Click to trigger a live GitHub Issue/Star interaction -->
+  <a href="https://github.com">
+    <img src="https://shields.io⭐_Star_AccuVision-Support_On--Device_AI-0F172A?style=for-the-badge&logo=github&logoColor=38BDF8" alt="Star AccuVision" />
+  </a>
+  &nbsp;
+  <a href="https://github.com">
+    <img src="https://shields.io⭐_Star_isl--translator-Support_Assistive_Tech-0F172A?style=for-the-badge&logo=github&logoColor=38BDF8" alt="Star isl-translator" />
+  </a>
+
+</div>
+
+<!-- ANIMATED CYAN WAVE FOOTER -->
 <img width="100%" src="https://vercel.app" alt="Footer Wave" />
