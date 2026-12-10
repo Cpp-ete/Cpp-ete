@@ -49,14 +49,14 @@
       0,
       0,
       0,
-      0,
+      1,
       0,
       0,
       0
     ]
   ],
-  "turn": 1,
-  "moves": 0,
-  "last_move": "New game started! Red goes first.",
+  "turn": 2,
+  "moves": 1,
+  "last_move": "Last move: @Cpp-ete played \ud83d\udd34 Red in Column 4 \u2022 Next turn: \ud83d\udfe1 Yellow",
   "winner": 0
 }

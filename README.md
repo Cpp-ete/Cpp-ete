@@ -122,7 +122,7 @@ Click any column number below to open a pre-filled move issue—GitHub Actions d
 
 <!-- CONNECT4-BOARD:START -->
 
-**New game started! Red goes first.**
+**Last move: @Cpp-ete played 🔴 Red in Column 4 • Next turn: 🟡 Yellow**
 
 | [**⬇️ 1**](https://github.com/Cpp-ete/Cpp-ete/issues/new?title=connect4%3A+drop+1&body=Just+click+%27Submit+new+issue%27+below+to+drop+your+disc+into+Column+1%21) | [**⬇️ 2**](https://github.com/Cpp-ete/Cpp-ete/issues/new?title=connect4%3A+drop+2&body=Just+click+%27Submit+new+issue%27+below+to+drop+your+disc+into+Column+2%21) | [**⬇️ 3**](https://github.com/Cpp-ete/Cpp-ete/issues/new?title=connect4%3A+drop+3&body=Just+click+%27Submit+new+issue%27+below+to+drop+your+disc+into+Column+3%21) | [**⬇️ 4**](https://github.com/Cpp-ete/Cpp-ete/issues/new?title=connect4%3A+drop+4&body=Just+click+%27Submit+new+issue%27+below+to+drop+your+disc+into+Column+4%21) | [**⬇️ 5**](https://github.com/Cpp-ete/Cpp-ete/issues/new?title=connect4%3A+drop+5&body=Just+click+%27Submit+new+issue%27+below+to+drop+your+disc+into+Column+5%21) | [**⬇️ 6**](https://github.com/Cpp-ete/Cpp-ete/issues/new?title=connect4%3A+drop+6&body=Just+click+%27Submit+new+issue%27+below+to+drop+your+disc+into+Column+6%21) | [**⬇️ 7**](https://github.com/Cpp-ete/Cpp-ete/issues/new?title=connect4%3A+drop+7&body=Just+click+%27Submit+new+issue%27+below+to+drop+your+disc+into+Column+7%21) |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -131,7 +131,7 @@ Click any column number below to open a pre-filled move issue—GitHub Actions d
 | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
 | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
 | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
-| ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
+| ⚪ | ⚪ | ⚪ | 🔴 | ⚪ | ⚪ | ⚪ |
 
 🔄 [Reset Board / Start New Match](https://github.com/Cpp-ete/Cpp-ete/issues/new?title=connect4%3A+reset&body=Click+%27Submit+new+issue%27+to+reset+the+Connect-4+board%21) • *Powered by custom Python GitHub Actions*
 
