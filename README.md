@@ -5,12 +5,12 @@
 
   <br /><br />
 
-  <!-- 2. LIVE ANIMATED TYPING INTRO (Full URL with parameters) -->
+  <!-- 2. LIVE ANIMATED TYPING INTRO -->
   <a href="https://github.com">
     <img src="https://demolab.com" alt="Typing SVG" />
   </a>
 
-  <!-- 3. WORKING CLICKABLE BADGES -->
+  <!-- 3. CLICKABLE CONTACT & CREDENTIAL BADGES -->
   <p>
     <a href="https://linkedin.com">
       <img src="https://shields.io" alt="LinkedIn" />
@@ -19,7 +19,7 @@
       <img src="https://shields.io" alt="Email" />
     </a>
     <a href="https://github.com">
-      <img src="https://shields.io" alt="Location" />
+      <img src="https://shields.io" alt="Focus" />
     </a>
   </p>
 
@@ -87,11 +87,11 @@ I'm a 3rd-year **Computer Science Engineering** undergraduate at **Manipal Unive
 
 ---
 
-### 🎮 Take a Break — Contribution Snake & Interactive Dev Puzzle
+### 🐍 Contribution Snake & Quick Links
 
 <div align="center">
 
-  <!-- ANIMATED CONTRIBUTION SNAKE (Activated by the 1-minute GitHub Action below) -->
+  <!-- ANIMATED CONTRIBUTION SNAKE (Loads once you run the Actions workflow in Step 2) -->
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://githubusercontent.com" />
     <source media="(prefers-color-scheme: light)" srcset="https://githubusercontent.com" />
@@ -100,13 +100,12 @@ I'm a 3rd-year **Computer Science Engineering** undergraduate at **Manipal Unive
 
   <br /><br />
 
-  <!-- INTERACTIVE DEV ACTIVITY: Click to trigger a live GitHub Issue/Star interaction -->
   <a href="https://github.com">
-    <img src="https://shields.io⭐_Star_AccuVision-Support_On--Device_AI-0F172A?style=for-the-badge&logo=github&logoColor=38BDF8" alt="Star AccuVision" />
+    <img src="https://shields.io" alt="Star AccuVision" />
   </a>
   &nbsp;
   <a href="https://github.com">
-    <img src="https://shields.io⭐_Star_isl--translator-Support_Assistive_Tech-0F172A?style=for-the-badge&logo=github&logoColor=38BDF8" alt="Star isl-translator" />
+    <img src="https://shields.io" alt="Star isl-translator" />
   </a>
 
 </div>
