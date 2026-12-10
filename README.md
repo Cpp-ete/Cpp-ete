@@ -1,19 +1,19 @@
 
 Hi, I'm Chaitanya Goel 👋
 
-I'm a Computer Science Engineering student at Manipal University Jaipur passionate about On-Device AI, Computer Vision, and Full-Stack Mobile Engineering. I enjoy building end-to-end systems—from training deep learning models in Python to deploying them onto mobile hardware with Flutter and TensorFlow Lite.
+I'm a 3rd-year Computer Science Engineering student at Manipal University Jaipur focused on Applied Computer Vision, On-Device AI, and Full-Stack Product Engineering. I build end-to-end systems—taking machine learning models from training pipelines into real-time mobile and web applications.
 
-🚀 Featured Work
+🚀 Featured Projects
 
-• AccuVision — Smartphone-based AI eye power screening app using eccentric photorefraction imaging, U-Net segmentation, FastAPI, Flutter, and on-device TFLite inference.
-• SmartLens — Python-based computer vision utility and experimentation toolkit.
+• AccuVision — End-to-end smartphone ophthalmic screening app estimating refractive error via eccentric photorefraction, U-Net pupil segmentation, FastAPI, Firebase, and on-device TensorFlow Lite inference.
+• isl-translator — Assistive Indian Sign Language-to-English translation tool powered by MediaPipe landmark tracking, Python/FastAPI, and automated GitHub Actions CI/CD workflows.
+• personal-ai-os (In Progress) — Custom Python-based personal AI workflow and automation assistant.
 
 🛠️ Tech Stack
 
 • Languages: Python, Dart, C++
-• AI / ML: TensorFlow, Keras, TensorFlow Lite, Computer Vision, CNNs, Image Segmentation
-• Mobile & Backend: Flutter, FastAPI, REST APIs, Firebase (Auth, Firestore), Android Camera Pipeline
-• Tools: Git, GitHub, Google Colab, Matplotlib
+• AI & Computer Vision: TensorFlow, TensorFlow Lite, Keras, PyTorch, MediaPipe, CNNs / U-Net, Image Segmentation
+• Mobile, Backend & DevOps: Flutter, FastAPI, REST APIs, Firebase (Auth & Firestore), Android Camera Pipeline, Git, GitHub Actions (CI/CD)
 
 📫 Connect With Me
 
